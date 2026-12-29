@@ -567,7 +567,7 @@ function renderAbout() {
       <div class="experience-row">
         <article class="about-panel stat-card"><strong>5+ Years</strong><span>Graphic Design</span></article>
         <article class="about-panel stat-card"><strong>5+ Years</strong><span>Photography</span></article>
-        <article class="about-panel stat-card"><strong>Multi-skilled</strong><span>Programming &amp; Web Development</span></article>
+        <article class="about-panel stat-card"><strong>Contact Me!</strong><span>vstrawmile@gmail.com</span></article>
         <article class="about-panel stat-card"><strong>Computer Science</strong><span>Academic Background</span></article>
       </div>
       <article class="about-panel working-style">

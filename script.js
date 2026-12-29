@@ -117,47 +117,58 @@ const projects = {
       details: "PyNoy is an entry level Filipino Programming Language that started its development on 2025, I plan to add more capability and modalities to the following Language.",
       images: ["assets/images/development/PRimage1.jpg"],
       website: "https://vstrawmile-star.github.io/PyNoy-Web/index.html",
-      height: 360
+      height: 460
     },
     {
       title: "the COLLAB",
       category: "Development",
       description: "Management Website or Software built for Logistics and Transports Trade Companies.",
       tools: "C#, SQL",
-      details: "Data modeling, query development, application structure, and interface design.",
-      images: ["assets/images/development/PRimage1.jpg"],
+      details: "theCOLLAB is a USER INTERFACE-only software that allows users to manage their logistics and transport trade companies. It features a user-friendly interface, real-time data processing, and efficient management tools.",
+      images: ["assets/images/development/PRimage2.jpg"],
       website: "https://vstrawmile-star.github.io/the-COLLAB/",
-      height: 260
+      height: 360
     },
     {
-      title: "Python Utility Tool",
+      title: "PyNoy Application Version",
       category: "Development",
       description: "A utility project focused on practical automation and clear processing logic.",
-      tools: "Python",
-      details: "Problem decomposition, automation workflow, input handling, and output presentation.",
-      images: ["assets/images/development/PRimage1.jpg"],
-      website: "https://vstrawmile-star.github.io/PyNoy-Web/index.html",
-      height: 440
+      tools: "Python, Kotlin, Java",
+      details: "The PyNoy Application is a desktop and mobile application that allows users to write and execute code in the PyNoy programming language. It features a user-friendly interface, syntax highlighting, and real-time error checking.",
+      images: ["assets/images/development/PRimage3.jpg"],
+      website: "https://github.com/vstrawmile-star/PyNoy-Application",
+      height: 340
     },
     {
-      title: "Mobile Interface Prototype",
+      title: "DigiBuild Engineering Monitoring System",
       category: "Development",
-      description: "A mobile interface prototype exploring intuitive navigation and modern visual hierarchy.",
-      tools: "Kotlin, XML",
-      details: "Screen structure, component behavior, navigation states, and responsive UI patterns.",
-      images: ["assets/images/development/PRimage1.jpg"],
+      description: "DigiBuild is a Website I made during my 450 hour training with Lotte Gulermak EEI - Joint Venture. A construction company that specializes in building and infrastructure projects.",
+      tools: "HTML, PHP, CSS and Javascript",
+      details: "DigiBuild is a web-based application that allows users to monitor and manage construction projects. It features a user-friendly interface, real-time data processing, and efficient management tools.",
+      images: ["assets/images/development/PRimage4.jpg"],
       website: "https://vstrawmile-star.github.io/PyNoy-Web/index.html",
-      height: 520
+      height: 420
     },
     {
-      title: "Portfolio System",
-      category: "Development",
-      description: "A modular personal portfolio system using reusable content data and custom interactions.",
-      tools: "HTML, CSS, Vanilla JavaScript",
-      details: "Masonry presentation, modal interactions, search filtering, and adaptive layouts.",
-      images: ["assets/images/development/PRimage1.jpg"],
+      title: "STI College Calamba IT Instructor and Capstone Adviser",
+      category: "Programming, Teaching",
+      description: "STI College Calamba is a higher education institution that offers a wide range of programs in various fields. I am currently an IT Instructor and Capstone Adviser for the Computer Science and Information Technology programs.",
+      tools: "Intro to Computing, C++, Python, Java, HTML, CSS, JavaScript",
+      details: "I teach programming and software development courses, guiding students through the process of designing, developing, and deploying software applications. I also advise students on their capstone projects, helping them to apply their knowledge and skills to real-world problems.",
+      album: { directory: "assets/images/development", prefix: "PRimage5" },
+      images: ["assets/images/development/PRimage5 - 1.jpg"],
       website: "https://vstrawmile-star.github.io/PyNoy-Web/index.html",
-      height: 300
+      height: 400
+    },
+    {
+      title: "Excel Data Searcher",
+      category: "Mini Productivity Tool",
+      description: "A Software for C# that lets you assess data between multiple Excel Files.",
+      tools: "C#, Microsoft Excel",
+      details: "Excel Data Searcher is a desktop application that allows users to search for data across multiple Excel files. It features a user-friendly interface, real-time data processing, and efficient search tools.",
+      images: ["assets/images/development/PRimage6.jpg"],
+      website: "https://github.com/vstrawmile-star/ExcelDataSearcher",
+      height: 380
     }
   ]
 };

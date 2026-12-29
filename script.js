@@ -49,48 +49,63 @@ const projects = {
       album: { directory: "assets/images/graphic-design", prefix: "GDimage5" },
       images: ["assets/images/graphic-design/GDimage5 - 1.jpg"],
       height: 470
+    },
+    {
+      title: "Chill Nights Vibe Coffee Shop",
+      category: "Graphic Design, Business Branding",
+      description: "A Coffee Shop Business Branding I did for a client (2025)",
+      tools: "Adobe Photoshop, Canva, Meta Business Suite",
+      details: "A Coffee Shop Branding I did for a client, I designed the logo, menu, and social media graphics to create a cohesive and visually appealing brand identity that reflects the coffee shop's unique atmosphere and offerings.",
+      album: { directory: "assets/images/graphic-design", prefix: "GDimage6" },
+      images: ["assets/images/graphic-design/GDimage6 - 1.jpg"],
+      height: 470
     }
   ],
   photography: [
     {
       title: "Wedding Shots",
-      category: "Photography",
-      description: "A natural-light portrait study focused on expression and subtle visual storytelling.",
+      category: "Wedding",
+      description: "Wedding photography",
       tools: "Photography, Adobe Lightroom",
-      details: "Natural light placement, composition, color correction, and restrained portrait retouching.",
-      album: { directory: "assets/images/photography", prefix: "Pimage1" },
-      images: ["assets/images/photography/Pimage1 - 1.jpg"],
-      height: 430
+      details: "Wedding day moments and portraits.",
+      images: Array.from({ length: 12 }, (_, i) => `assets/images/photography/Carousel1 - ${i + 1}.jpg`),
+      height: 360
     },
     {
-      title: "Debut Shots",
-      category: "Photography",
-      description: "Street photography exploring geometry, motion, and everyday urban moments.",
+      title: "Debuts",
+      category: "Debuts",
+      description: "Debut celebration photography",
       tools: "Photography, Adobe Lightroom",
-      details: "Environmental framing, candid timing, tonal grading, and visual sequence planning.",
-      album: { directory: "assets/images/photography", prefix: "Pimage2" },
-      images: ["assets/images/photography/Pimage2 - 1.jpg"],
-      height: 290
+      details: "Portraits and moments from debut celebrations.",
+      images: Array.from({ length: 10 }, (_, i) => `assets/images/photography/Carousel2 - ${i + 1}.jpg`),
+      height: 360
+    },
+    {
+      title: "Birthday Parties",
+      category: "Birthday Parties",
+      description: "Birthday party photography",
+      tools: "Photography, Adobe Lightroom",
+      details: "Celebration highlights, candid moments, and portraits.",
+      images: Array.from({ length: 10 }, (_, i) => `assets/images/photography/Carousel3 - ${i + 1}.jpg`),
+      height: 360
+    },
+    {
+      title: "Graduations",
+      category: "Graduations",
+      description: "Graduation photography",
+      tools: "Photography, Adobe Lightroom",
+      details: "Graduation portraits and milestone moments.",
+      images: Array.from({ length: 10 }, (_, i) => `assets/images/photography/Carousel4 - ${i + 1}.jpg`),
+      height: 360
     },
     {
       title: "Creative Shots",
-      category: "Photography",
-      description: "A landscape image shaped by perspective, atmospheric detail, and natural contrast.",
+      category: "Creative Shots",
+      description: "Creative photography",
       tools: "Photography, Adobe Photoshop",
-      details: "Composition planning, exposure balancing, landscape enhancement, and final output.",
-      album: { directory: "assets/images/photography", prefix: "Pimage3" },
-      images: ["assets/images/photography/Pimage3 - 1.jpg"],
-      height: 380
-    },
-    {
-      title: "Resource Speaker and Judge",
-      category: "Photography",
-      description: "A monochrome photo series emphasizing texture, light, shadow, and form.",
-      tools: "Photography, Adobe Lightroom",
-      details: "Black-and-white tonal development with emphasis on contrast and composition.",
-      album: { directory: "assets/images/photography", prefix: "Pimage4" },
-      images: ["assets/images/photography/Pimage4 - 1.jpg"],
-      height: 500
+      details: "Experimental compositions and visual studies.",
+      images: Array.from({ length: 9 }, (_, i) => `assets/images/photography/Carousel5 - ${i + 1}.jpg`),
+      height: 360
     },
   ],
   development: [
@@ -213,6 +228,25 @@ function selectCategory(category) {
 }
 
 function renderGallery(items) {
+  if (currentCategory === "photography") {
+    document.getElementById("projectCount").textContent = "5 collections · 10 photos each";
+    gallery.innerHTML = items.map((project, index) => `
+      <section class="photo-row" aria-labelledby="photo-row-${index}">
+        <div class="photo-row-heading">
+          <h3 id="photo-row-${index}">${project.title}</h3>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-arrow" data-direction="-1" aria-label="Previous ${project.title} photos"><i data-lucide="chevron-left"></i></button>
+            <button type="button" class="carousel-arrow" data-direction="1" aria-label="Next ${project.title} photos"><i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="photo-track" tabindex="0" aria-label="${project.title} photo carousel">
+          ${project.images.map((src, imageIndex) => `<button type="button" class="photo-slide" data-project="${index}" data-image="${imageIndex}" aria-label="View ${project.title}, photo ${imageIndex + 1}"><img src="${src}" alt="${project.title}, photo ${imageIndex + 1}" loading="lazy"></button>`).join("")}
+        </div>
+      </section>`).join("");
+    if (window.lucide) lucide.createIcons();
+    setupPhotoCarousels(items);
+    return;
+  }
   gallery.innerHTML = items.map((_, index) => (
     `<article class="project-card skeleton-card" style="--skeleton-height:${items[index].height}px" aria-hidden="true"></article>`
   )).join("");
@@ -240,6 +274,24 @@ function renderGallery(items) {
     setupLazyImages();
     setupCardInteractions(items);
   }, 520);
+}
+
+function setupPhotoCarousels(items) {
+  gallery.querySelectorAll(".photo-row").forEach((row) => {
+    const track = row.querySelector(".photo-track");
+    row.querySelectorAll(".carousel-arrow").forEach((arrow) => arrow.addEventListener("click", () => {
+      const direction = Number(arrow.dataset.direction);
+      const end = track.scrollWidth - track.clientWidth;
+      if (direction > 0 && track.scrollLeft >= end - 8) track.scrollTo({ left: 0, behavior: "smooth" });
+      else if (direction < 0 && track.scrollLeft <= 8) track.scrollTo({ left: end, behavior: "smooth" });
+      else track.scrollBy({ left: direction * (track.clientWidth * .78), behavior: "smooth" });
+    }));
+    row.querySelectorAll(".photo-slide").forEach((slide) => slide.addEventListener("click", () => {
+      const project = items[Number(slide.dataset.project)];
+      project.images.forEach((src, i) => { const image = new Image(); image.src = src; });
+      openModal(project, Number(slide.dataset.image));
+    }));
+  });
 }
 
 function setupLazyImages() {
@@ -318,9 +370,10 @@ searchInput.addEventListener("input", () => {
   document.getElementById("projectCount").textContent = `${filtered.length} result${filtered.length === 1 ? "" : "s"}`;
 });
 
-function openModal(project) {
+function openModal(project, imageIndex = 0) {
   currentProject = project;
-  currentImageIndex = 0;
+  currentImageIndex = Math.min(imageIndex, project.images.length - 1);
+  modal.classList.toggle("photo-preview", currentCategory === "photography");
   lastFocusedElement = document.activeElement;
   document.getElementById("modalCategory").textContent = project.category;
   document.getElementById("modalTitle").textContent = project.title;
